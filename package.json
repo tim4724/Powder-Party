@@ -14,7 +14,7 @@
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "esbuild": "0.28.2",
     "three": "0.187.0"
   }
