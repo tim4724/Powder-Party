@@ -8,7 +8,7 @@
 # bundles/manifest are static files and the pruned prod tree (qrcode) is pure
 # JS, no install scripts — so building it once on the native host and COPYing
 # into each platform's runtime image is safe.
-FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS builder
+FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS builder
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -21,7 +21,7 @@ COPY vendor/ ./vendor/
 RUN node scripts/build.js && npm prune --omit=dev
 
 # Production stage
-FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
 RUN addgroup -g 1001 nodejs && adduser -u 1001 -G nodejs -s /bin/sh -D nodejs
 WORKDIR /app
 COPY --from=builder /app/node_modules ./node_modules
