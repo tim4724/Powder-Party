@@ -21,7 +21,7 @@ export class GameNet {
     if (this.fastlane) { this.fastlane.closeAll(); this.fastlane = null; }
     this.fastlane = new PartyFastlane({
       selfIndex,
-      iceServers: [{ urls: STUN_URL }, { urls: 'stun:stun.l.google.com:19302' }],
+      iceServers: [{ urls: STUN_URL }],
       sendSignal: (peerIdx, sig) => { if (this.party) this.party.sendTo(peerIdx, sig); },
       ...opts,
     });
